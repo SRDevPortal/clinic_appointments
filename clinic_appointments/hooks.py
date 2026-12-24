@@ -33,7 +33,7 @@ doc_events = {
     },
     # 🔥 Sync Appointment from Patient Encounter
     "Patient Encounter": {
-        "after_insert": "clinic_appointments.api.encounter_sync.create_or_update_clinic_appointment_from_encounter",
+        # Frappe runs on_update for inserts too. Sync once per encounter save.
         "on_update": "clinic_appointments.api.encounter_sync.create_or_update_clinic_appointment_from_encounter",
     }
 }
